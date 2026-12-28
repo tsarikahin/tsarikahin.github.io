@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tarik Sahin, Data &amp; AI Engineer. Selected research on physics-informed neural networks and surrogate modeling.">
   <title>Tarik Sahin | Data &amp; AI Engineer</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body id="top">
   <header class="site-header">
@@ -37,16 +37,16 @@
             <img src="images/tarik-sahin.jpg" width="1008" height="1296" alt="Portrait of Tarik Sahin">
             <p>Tarik Sahin</p>
           </div>
-          <dl>
-            <div>
-              <dt>Industry</dt>
-              <dd>Data &amp; AI Engineer<span>Obungi GmbH &middot; Hamburg, Germany</span></dd>
+          <div class="profile-info">
+            <p><strong>Data &amp; AI Engineer</strong></p>
+            <p>Obungi GmbH &middot; Hamburg, Germany</p>
+            <div class="profile-links">
+              <a href="https://www.linkedin.com/in/tariksah">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+              <a href="mailto:tsahin069@gmail.com">Contact <span aria-hidden="true">&#9993;</span></a>
+              <a href="https://github.com/tsarikahin">GitHub <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://scholar.google.com/citations?user=Mcw7LEAAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">&nearr;</span></a>
             </div>
-            <div>
-              <dt>Doctorate</dt>
-              <dd>Mathematics and Computer-Based Simulation<span>University of the Bundeswehr Munich</span></dd>
-            </div>
-          </dl>
+          </div>
         </aside>
       </div>
     </div>
@@ -57,7 +57,7 @@
           <li>
             <h3>Ph.D. in Mathematics and Computer-Based Simulation</h3>
             <p class="meta"><span class="date-range"><time datetime="2021">2021</time>&ndash;<time datetime="2025">2025</time></span> University of the Bundeswehr Munich</p>
-            <p class="entry-detail">Dissertation: <cite>From Data-Driven Surrogate Models to PINNs: Machine Learning Techniques for Computational Engineering</cite></p>
+            <p class="entry-detail">Dissertation: <a href="#phd-thesis"><cite>From Data-Driven Surrogate Models to PINNs: Machine Learning Techniques for Computational Engineering</cite></a></p>
           </li>
           <li>
             <h3>M.Sc. in Computational Engineering</h3>
@@ -94,10 +94,10 @@
             </ul>
           </li>
           <li>
-            <h3>Co-Founder, GoGreenAI</h3>
+            <h3>Co-initiator, GoGreen AI project</h3>
             <p class="meta"><span class="date-range"><time datetime="2020-06">June 2020</time> &ndash; <time datetime="2022-08">August 2022</time></span></p>
             <ul class="experience-list">
-              <li>Development of an AI-powered smart bin capable of real-time waste sorting. For more details: <a href="https://www.compeng.ruhr-uni-bochum.de/ce/news/news00008.html.en">GoGreenAI project</a>.</li>
+              <li>Development of an AI-powered smart bin capable of real-time waste sorting. For more details: <a href="#gogreenai">GoGreenAI project</a>.</li>
               <li>Responsible for image processing, software and product development, and pitching the concept to stakeholders.</li>
               <li>Awarded the Gr&uuml;nderstipendium (Founder&rsquo;s Grant).</li>
             </ul>
@@ -117,6 +117,7 @@
               <li>Open-source software development and implementation of optimization algorithms.</li>
               <li>Adaptive mesh-based smoothing algorithms and their applications, including integration tests.</li>
             </ul>
+            <a href="#mtu-thesis">See the turbine mesh refinement study</a>
           </li>
           <li>
             <h3>Graduate Research Assistant, Ruhr University Bochum</h3>
@@ -141,9 +142,40 @@
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
         <div class="projects">
-          <article id="pinns">
-            <p class="eyebrow">Physics-informed neural networks</p>
-            <h3>How can neural networks learn the physics of an engineering problem?</h3>
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/assistant-workflow.svg#svgView(viewBox(232,-30,216,216))" width="96" height="96" alt="">
+                <span class="eyebrow">Enterprise AI &amp; backend engineering</span>
+                <span>How does an AI assistant answer questions about company documents?</span>
+              </h3>
+            </summary>
+            <span id="ai-assistant"></span>
+            <p>I build the backend of an AI assistant using Python, FastAPI and Azure OpenAI. Instead of relying on the model&rsquo;s training alone, the assistant searches company documents for relevant passages and uses them to answer the question. This approach is called retrieval-augmented generation (RAG).</p>
+            <figure>
+              <a href="images/assistant-workflow.svg">
+                <img src="images/assistant-workflow.svg" width="680" height="300" alt="A question reaches an AI agent through FastAPI. The agent can search documents, analyze files or call other tools, then stream an answer back to the user.">
+              </a>
+              <figcaption>Using Microsoft Agent Framework, I build workflows that let the agent choose tools and combine results across multiple steps. It can work with text, spreadsheets and images.</figcaption>
+            </figure>
+            <h4>Performance benchmarks</h4>
+            <p>I trace model and tool calls to find slow or costly steps. Here&rsquo;s how the optimized workflows compared with the original versions.</p>
+            <ul class="benchmarks">
+              <li><strong>69%</strong> lower inference costs</li>
+              <li><strong>35%</strong> lower latency</li>
+              <li><strong>25%</strong> fewer tokens</li>
+            </ul>
+          </details>
+
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/pinn-workflow.svg#svgView(viewBox(280,-14,240,240))" width="96" height="96" alt="">
+                <span class="eyebrow">Physics-informed neural networks</span>
+                <span>How can neural networks learn the physics of an engineering problem?</span>
+              </h3>
+            </summary>
+            <span id="pinns"></span>
             <p>A physics-informed neural network (PINN) learns how a physical quantity varies across space and, when relevant, over time. Instead of relying on measurements alone, it also learns from the governing equations and the conditions prescribed at the boundaries or at the start of the process.</p>
             <figure>
               <a href="images/pinn-workflow.svg">
@@ -172,11 +204,17 @@
               </figure>
             </div>
             <a href="#pinns-paper">Related paper: forward and inverse contact problems</a>
-          </article>
+          </details>
 
-          <article id="digital-twin">
-            <p class="eyebrow">Hybrid digital twin</p>
-            <h3>From bending test to digital twin</h3>
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/beam-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">Hybrid digital twin</span>
+                <span>From bending test to digital twin</span>
+              </h3>
+            </summary>
+            <span id="digital-twin"></span>
             <p>A hybrid digital twin combines measurements from a physical structure with a model of how it behaves. In this proof of concept, we used strain recorded inside a reinforced concrete beam to estimate what happens between the sensor lines.</p>
             <div class="twin-flow">
               <figure>
@@ -225,11 +263,17 @@
               </figure>
             </div>
             <a href="https://arxiv.org/pdf/2405.08406">Read the preprint on arXiv (PDF)</a>
-          </article>
+          </details>
 
-          <article id="rough-surfaces">
-            <p class="eyebrow">Applied machine learning</p>
-            <h3>How much of two rough surfaces actually touches?</h3>
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/rough-surface-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">Applied machine learning</span>
+                <span>How much of two rough surfaces actually touches?</span>
+              </h3>
+            </summary>
+            <span id="rough-surfaces"></span>
             <p>We trained surrogate models on simulation data to predict the effective contact area between rough surfaces. The workflow below follows the data from simulation and preprocessing through model training to predictions served with FastAPI.</p>
             <figure>
               <a href="images/rough-surface-workflow.png">
@@ -238,25 +282,121 @@
               <figcaption>From simulated surfaces to model predictions. Open the diagram to see each step.</figcaption>
             </figure>
             <a href="#rough-surfaces-paper">See publication details</a>
-          </article>
+          </details>
+
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/turbine-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">Master&rsquo;s thesis &middot; MTU Aero Engines &middot; 2020</span>
+                <span>Where does a turbine simulation need a finer mesh?</span>
+              </h3>
+            </summary>
+            <span id="mtu-thesis"></span>
+            <p>A finer mesh can improve stress predictions, but refining the entire turbine makes the simulation more expensive. For my thesis on tetrahedral mesh refinement, I extended CalculiX, an open-source finite element solver, to refine selected regions while keeping them connected to the surrounding mesh.</p>
+            <figure>
+              <a href="images/turbine-mesh.png">
+                <img src="images/turbine-mesh.png" width="775" height="649" loading="lazy" alt="The full turbine and a single segment with the selected blade region in red. Below, the refined mesh on the right has smaller elements along the blades.">
+              </a>
+              <figcaption><strong>Local refinement.</strong> The turbine has 12 identical segments. I used cyclic symmetry to simulate just one segment and refined the blade region marked in red.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/turbine-stress-error.png">
+                <img src="images/turbine-stress-error.png" width="1153" height="472" loading="lazy" alt="Estimated stress error before and after refinement. Most blade surfaces change from red to green, while the central disk stays red.">
+              </a>
+              <figcaption><strong>Estimated stress error.</strong> After refinement, more of each blade showed low error, even though the peak error barely changed, from 34.6% to 34.4%.</figcaption>
+            </figure>
+            <h4>Improving element quality</h4>
+            <p>I implemented a smoothing algorithm that moves mesh vertices along the turbine geometry to reduce distortion. With smoothing, the share of turbine elements with an aspect ratio above 10 fell from 0.21% to 0.02%.</p>
+            <p>I also automated the transfer of single-point constraints and concentrated forces to the refined mesh.</p>
+          </details>
+
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/greenet-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">GoGreen AI &middot; Startup initiative &middot; 2020&ndash;2022</span>
+                <span>What if the bin could sort your recycling?</span>
+              </h3>
+            </summary>
+            <span id="gogreenai"></span>
+            <p>I helped start GoGreen AI to make recycling simpler in offices and public spaces. Our four-person team built a prototype called GreeNet, a smart bin designed to identify each item and sort it into the right compartment. We reached the prototype stage but didn&rsquo;t launch the business.</p>
+            <figure class="prototype">
+              <a href="images/greenet-prototype.jpg">
+                <img src="images/greenet-prototype.jpg" width="539" height="483" loading="lazy" alt="GreeNet smart bin with its yellow and purple collection compartments pulled out to reveal the sorting mechanism.">
+              </a>
+              <figcaption>
+                <strong>The first GreeNet prototype</strong>
+                <p>I worked on the image processing and cloud-based AI software that classified waste in real time. I also pitched the concept to stakeholders.</p>
+                <p>Our team received the NRW Founder Scholarship in 2021 to support prototype development.</p>
+                <a href="https://www.compeng.ruhr-uni-bochum.de/ce/news/news00008.html.en">Read the Ruhr University Bochum article</a>
+              </figcaption>
+            </figure>
+            <h4>The GreeNet concept</h4>
+            <figure>
+              <div class="greenet-flow">
+                <a href="images/greenet-design.png" style="grid-area: bin">
+                  <img src="images/greenet-design.png" width="724" height="531" loading="lazy" alt="GreeNet smart bin">
+                  1. Identify the item
+                </a>
+                <span aria-hidden="true" style="grid-area: right">&rarr;</span>
+                <a href="images/greenet-sorting.png" style="grid-area: sort">
+                  <img src="images/greenet-sorting.png" width="494" height="221" loading="lazy" alt="Separate bins for different materials">
+                  2. Sort the waste
+                </a>
+                <span aria-hidden="true" style="grid-area: down">&darr;</span>
+                <a href="images/greenet-app.jpg" style="grid-area: app">
+                  <img src="images/greenet-app.jpg" width="127" height="265" loading="lazy" alt="Waste management app dashboard">
+                  3. Monitor fill levels
+                </a>
+                <span aria-hidden="true" style="grid-area: left">&larr;</span>
+                <a href="images/greenet-city.png" style="grid-area: city">
+                  <img src="images/greenet-city.png" width="379" height="210" loading="lazy" alt="Green bin icons mark collection points across the city.">
+                  4. Plan pickups
+                </a>
+                <span aria-hidden="true" style="grid-area: up">&uarr;</span>
+                <span aria-hidden="true" style="grid-area: cycle">&#9851;&#65038;</span>
+              </div>
+              <figcaption>We envisioned an app that would show collection teams which compartments needed emptying. Once emptied, the bins would be ready for the next round of sorting.</figcaption>
+            </figure>
+          </details>
         </div>
       </section>
 
       <section id="research" aria-labelledby="research-heading">
-        <h2 id="research-heading">Selected publications</h2>
-        <p class="section-lead">Research on contact mechanics, surrogate models for rough surfaces, and hybrid digital twins that combine sensor data with physics.</p>
+        <h2 id="research-heading">Publications</h2>
         <ul class="entry-list">
+          <li id="phd-thesis">
+            <h3>From Data-Driven Surrogate Models to PINNs: Machine Learning Techniques for Computational Engineering</h3>
+            <p class="meta">2026 &middot; PhD thesis &middot; University of the Bundeswehr Munich</p>
+          </li>
+          <li>
+            <h3>Energy-based Physics-Informed Neural Networks for Nonlinear Solid and Contact Mechanics</h3>
+            <p class="meta">2026 &middot; Submitted for publication</p>
+          </li>
           <li id="rough-surfaces-paper">
             <h3>Data-Driven Surrogate Modeling Techniques to Predict the Effective Contact Area of Rough Surface Contact Problems</h3>
-            <p class="meta">2026 &middot; Accepted for publication</p>
+            <p class="meta">2026 &middot; Accepted for publication &middot; <a href="https://arxiv.org/abs/2504.17354">arXiv</a></p>
+          </li>
+          <li>
+            <h3>Physics-Informed Neural Networks for Solving Contact Problems in Three Dimensions</h3>
+            <p class="meta"><a href="https://link.springer.com/chapter/10.1007/978-3-031-93213-7_33">Springer</a></p>
           </li>
           <li>
             <h3>Towards a Hybrid Digital Twin: Fusing Sensor Information and Physics in Surrogate Modeling of a Reinforced Concrete Beam</h3>
-            <p class="meta">2024 &middot; Best paper award (third place) <a href="#digital-twin">View project</a></p>
+            <p class="meta">2024 &middot; Best paper award (third place) &middot; <a href="https://ieeexplore.ieee.org/document/10773885">IEEE Xplore</a> &middot; <a href="#digital-twin">View project</a></p>
           </li>
           <li id="pinns-paper">
             <h3>Solving Forward and Inverse Problems of Contact Mechanics Using Physics-Informed Neural Networks</h3>
-            <p class="meta">2024 &middot; Contact mechanics</p>
+            <p class="meta">2024 &middot; <a href="https://amses-journal.springeropen.com/articles/10.1186/s40323-024-00265-3">SpringerOpen</a></p>
+          </li>
+          <li>
+            <h3>Hybrid Digital Twins: A Proof of Concept for Reinforced Concrete Beams</h3>
+            <p class="meta">2023 &middot; <a href="https://onlinelibrary.wiley.com/doi/10.1002/pamm.202200146">Wiley Online Library</a></p>
+          </li>
+          <li>
+            <h3>Automatic Concrete Bridge Crack Detection from Strain Measurements: A Preliminary Study</h3>
+            <p class="meta">2023 &middot; <a href="https://link.springer.com/chapter/10.1007/978-3-031-35190-7_11">Springer</a></p>
           </li>
         </ul>
       </section>

@@ -130,8 +130,7 @@ h3 {
   line-height: 1.4;
 }
 
-.eyebrow,
-dt {
+.eyebrow {
   color: var(--accent);
   font: 600 0.75rem/1.6 var(--mono);
   letter-spacing: 0.1em;
@@ -231,28 +230,45 @@ nav a {
   font: 2rem var(--serif);
 }
 
-dl {
-  margin: 1.25rem 1.5rem;
+.profile-info {
+  padding: 1.25rem;
 }
 
-dl div + div {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-dd {
-  margin: 0.25rem 0 0;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-dd span {
-  display: block;
+.profile-info p + p {
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 400;
-  margin-top: 0.25rem;
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.profile-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.65rem 0.5rem;
+  border: 1px solid #57737f;
+  border-radius: 0.4rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-links a:first-child,
+.profile-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--date-background);
+}
+
+.profile-links a:hover {
+  text-decoration: underline;
 }
 
 a:focus-visible,
@@ -318,21 +334,97 @@ section + section {
   min-width: 0;
 }
 
-article + article {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
+.project + .project {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
-article .eyebrow {
+.project > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text);
+}
+
+.project > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project > summary::after {
+  content: "";
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.25rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.project[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.project .eyebrow {
+  display: block;
   margin-bottom: 0.5rem;
 }
 
-article h3 {
-  font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--serif);
+.project h3 {
+  display: grid;
+  grid-template-columns: clamp(4rem, 10vw, 6rem) 1fr;
+  grid-template-rows: auto auto;
+  column-gap: clamp(0.75rem, 2vw, 1.25rem);
+  align-items: center;
+  font: 400 clamp(1.3rem, 2.5vw, 1.85rem)/1.15 var(--serif);
 }
 
-article h3 + p {
+.project h3 img {
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.project h3 span:last-child {
+  align-self: start;
+}
+
+.project h3 .eyebrow {
+  align-self: end;
+}
+
+@media (max-width: 32rem) {
+  .project h3 {
+    row-gap: 0.75rem;
+    grid-template-columns: 3.5rem 1fr;
+  }
+
+  .project h3 img {
+    grid-row: 1;
+  }
+
+  .project h3 span:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .project h3 .eyebrow {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* Fragment links inside the disclosure open it and leave room for its title. */
+.project > span[id] {
+  display: block;
+  scroll-margin-top: 10rem;
+}
+
+.project > p:first-of-type {
   margin-block: 1rem;
   color: var(--muted);
 }
@@ -358,9 +450,105 @@ figcaption {
   font-size: 0.9rem;
 }
 
-article h4 {
+.project h4 {
   margin: 2rem 0 0.5rem;
   font-size: 1.2rem;
+}
+
+.benchmarks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+  margin: 1rem 0 0;
+  list-style: none;
+  background: var(--panel);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.benchmarks strong {
+  display: block;
+  color: var(--accent);
+  font: 400 2.25rem/1.2 var(--serif);
+}
+
+@media (max-width: 32rem) {
+  .benchmarks {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .benchmarks strong {
+    display: inline-block;
+    width: 5rem;
+    vertical-align: middle;
+  }
+}
+
+.prototype {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.prototype figcaption {
+  margin: 0;
+}
+
+.prototype strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.prototype p {
+  margin: 0.75rem 0;
+}
+
+.greenet-flow {
+  display: grid;
+  grid-template-areas:
+    "bin  right sort"
+    "up   cycle down"
+    "city left  app";
+  grid-template-columns: minmax(0, 1fr) 13% minmax(0, 1fr);
+  align-items: center;
+  padding: 3%;
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse, #103437, var(--panel) 75%);
+  text-align: center;
+}
+
+.greenet-flow a {
+  color: var(--text);
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.greenet-flow a:hover {
+  color: var(--accent);
+}
+
+.greenet-flow img {
+  height: clamp(5rem, 20vw, 10rem);
+  object-fit: contain;
+  margin: 0 auto 0.5rem;
+}
+
+.greenet-flow img[src$="greenet-app.jpg"] {
+  width: auto;
+  border: 0.3rem solid var(--background);
+  outline: 1px solid var(--muted);
+}
+
+.greenet-flow span {
+  color: var(--accent);
+  font: clamp(1.5rem, 6vw, 3rem)/1.6 system-ui, sans-serif;
 }
 
 .twin-flow {
@@ -461,7 +649,7 @@ article h4 {
   }
 }
 
-details {
+.project details {
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
   background: var(--panel);
@@ -474,7 +662,7 @@ summary {
   color: var(--accent);
 }
 
-details figure {
+.project details figure {
   max-width: 30rem;
   margin: 1rem auto 0;
 }
@@ -508,6 +696,10 @@ details figure {
 }
 
 @media (max-width: 24rem) {
+  .profile-links {
+    grid-template-columns: 1fr;
+  }
+
   nav {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -141,48 +141,15 @@
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
         <div class="projects">
-          <article id="digital-twin">
-            <p class="eyebrow">Hybrid digital twin</p>
-            <h3>How does a reinforced concrete beam respond to bending?</h3>
-            <p>We combined sensor measurements from a four-point bending test with physics-informed neural networks. One model predicts how strain changes over time at fixed locations. The other estimates strain across the beam at a single instant.</p>
-            <figure>
-              <a href="images/beam-strain.png">
-                <img src="images/beam-strain.png" width="1800" height="720" loading="lazy" alt="Strain along the beam: a broad compression trough on the left and sharp tension peaks near cracks on the right.">
-              </a>
-              <figcaption>Sensor readings compared with finite element and PINN predictions. The shaded bands mark damaged regions. Open the figure for a closer look.</figcaption>
-            </figure>
-            <details>
-              <summary>View sensor measurements over time (GIF)</summary>
-              <figure>
-                <img src="images/beam-sensors.gif" width="1200" height="1500" loading="lazy" alt="Six sensor channels plotted across successive time steps of the bending test.">
-                <figcaption>Strain peaks emerge as the test progresses. Close this panel to hide the animation.</figcaption>
-              </figure>
-            </details>
-            <a href="https://arxiv.org/pdf/2405.08406">Read the preprint on arXiv (PDF)</a>
-          </article>
-
-          <article id="rough-surfaces">
-            <p class="eyebrow">Applied machine learning</p>
-            <h3>How much of two rough surfaces actually touches?</h3>
-            <p>We trained surrogate models on simulation data to predict the effective contact area between rough surfaces. The workflow below follows the data from simulation and preprocessing through model training to predictions served with FastAPI.</p>
-            <figure>
-              <a href="images/rough-surface-workflow.png">
-                <img src="images/rough-surface-workflow.png" width="1754" height="1240" loading="lazy" alt="Simulation data flows through a database, preprocessing, model training and tuning, then a Dockerized FastAPI service for contact predictions.">
-              </a>
-              <figcaption>From simulated surfaces to model predictions. Open the diagram to see each step.</figcaption>
-            </figure>
-            <a href="#rough-surfaces-paper">See publication details</a>
-          </article>
-
           <article id="pinns">
             <p class="eyebrow">Physics-informed neural networks</p>
             <h3>How can neural networks learn the physics of an engineering problem?</h3>
-            <p>A physics-informed neural network (PINN) predicts a physical quantity, such as displacement, at points in a domain. During training, we check how well the predictions satisfy the governing equations and boundary conditions. These checks guide learning, even where measurements are sparse.</p>
+            <p>A physics-informed neural network (PINN) learns how a physical quantity varies across space and, when relevant, over time. Instead of relying on measurements alone, it also learns from the governing equations and the conditions prescribed at the boundaries or at the start of the process.</p>
             <figure>
               <a href="images/pinn-workflow.svg">
-                <img src="images/pinn-workflow.svg" width="760" height="328" loading="lazy" alt="PINN training loop: sample points, predict a physical field, check equations and boundary conditions, then use the errors to update the network.">
+                <img src="images/pinn-workflow.svg" width="800" height="490" loading="lazy" alt="PINN training loop: coordinates enter a network that predicts a field. Automatic differentiation provides derivatives for physics checks. Equation, condition and optional measurement errors guide weight updates.">
               </a>
-              <figcaption>One way to train a PINN: use automatic differentiation to evaluate the derivatives in the equations, then reduce the errors by adjusting the network weights.</figcaption>
+              <figcaption>One way to train a PINN. The residual measures how far the prediction is from satisfying an equation. Training adjusts the network weights to reduce the combined errors. Open the diagram for a closer look.</figcaption>
             </figure>
             <h4>From bending to contact</h4>
             <p>These four examples from my doctoral work show how displacement and stress change as structures deform. Play each simulation independently or open it full screen to inspect the color scale.</p>
@@ -205,6 +172,72 @@
               </figure>
             </div>
             <a href="#pinns-paper">Related paper: forward and inverse contact problems</a>
+          </article>
+
+          <article id="digital-twin">
+            <p class="eyebrow">Hybrid digital twin</p>
+            <h3>From bending test to digital twin</h3>
+            <p>A hybrid digital twin combines measurements from a physical structure with a model of how it behaves. In this proof of concept, we used strain recorded inside a reinforced concrete beam to estimate what happens between the sensor lines.</p>
+            <div class="twin-flow">
+              <figure>
+                <p class="eyebrow">Four-point bending test</p>
+                <a href="images/beam-test.png">
+                  <img src="images/beam-test.png" width="641" height="212" loading="lazy" alt="Laboratory setup with two loading points above the concrete beam and supports near both ends.">
+                </a>
+                <figcaption>Embedded optical fibers recorded strain as the beam was repeatedly loaded. We used one channel in compression and one in tension. <a href="https://arxiv.org/html/2405.08406v1#S2.F3">Photo source: Fig. 3, ref. 7</a>.</figcaption>
+              </figure>
+              <div class="twin-transfer">Measured strain</div>
+              <figure>
+                <p class="eyebrow">Digital twin concept</p>
+                <a href="images/beam-twin.png">
+                  <img src="images/beam-twin.png" width="641" height="212" loading="lazy" alt="Illustration of a beam with blue compression at the top and red tension at the bottom, strongest near the middle.">
+                </a>
+                <figcaption>The model combines sensor readings with the laws of elasticity to estimate strain across the beam. The colors illustrate the concept, not a live prediction.</figcaption>
+              </figure>
+            </div>
+            <details>
+              <summary>View sensor measurements over time (GIF)</summary>
+              <figure>
+                <img src="images/beam-sensors.gif" width="1200" height="1500" loading="lazy" alt="Six sensor channels plotted across successive time steps of the bending test.">
+                <figcaption>Strain peaks emerge as the test progresses. Close this panel to hide the animation.</figcaption>
+              </figure>
+            </details>
+            <h4>What can the twin predict?</h4>
+            <p>We trained two physics-informed neural networks. One predicts how strain changes over time at fixed locations. The other estimates the strain distribution at a single instant.</p>
+            <figure>
+              <a href="images/beam-strain.png">
+                <img src="images/beam-strain.png" width="1800" height="720" loading="lazy" alt="Strain along the beam: a broad compression trough on the left and sharp tension peaks near cracks on the right.">
+              </a>
+              <figcaption>Sensor readings alongside finite element and PINN predictions. The compression measurements form a smooth curve on the left. On the right, the sharp peaks in measured strain reveal cracks on the tension side.</figcaption>
+            </figure>
+            <div class="beam-results">
+              <figure>
+                <a href="images/beam-temporal-model.png">
+                  <img src="images/beam-temporal-model.png" width="3866" height="3153" loading="lazy" alt="Measured strain over 10 seconds. After 6 seconds the blue data-driven curve diverges, while the red physics-informed curve follows the measured cycles.">
+                </a>
+                <figcaption><strong>Fig. 8 &middot; Predicting strain.</strong> Beyond the first six seconds of training data, the physics-informed model still tracks the measured trend.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/beam-frequency.png">
+                  <img src="images/beam-frequency.png" width="2342" height="1151" loading="lazy" alt="The estimated squared angular frequency rises during Adam optimization and settles at 9.74 after the switch to L-BFGS-B.">
+                </a>
+                <figcaption><strong>Fig. 9 &middot; Identifying frequency.</strong> We also used the model to infer the beam&rsquo;s natural frequency from the strain measurements.</figcaption>
+              </figure>
+            </div>
+            <a href="https://arxiv.org/pdf/2405.08406">Read the preprint on arXiv (PDF)</a>
+          </article>
+
+          <article id="rough-surfaces">
+            <p class="eyebrow">Applied machine learning</p>
+            <h3>How much of two rough surfaces actually touches?</h3>
+            <p>We trained surrogate models on simulation data to predict the effective contact area between rough surfaces. The workflow below follows the data from simulation and preprocessing through model training to predictions served with FastAPI.</p>
+            <figure>
+              <a href="images/rough-surface-workflow.png">
+                <img src="images/rough-surface-workflow.png" width="1754" height="1240" loading="lazy" alt="Simulation data flows through a database, preprocessing, model training and tuning, then a Dockerized FastAPI service for contact predictions.">
+              </a>
+              <figcaption>From simulated surfaces to model predictions. Open the diagram to see each step.</figcaption>
+            </figure>
+            <a href="#rough-surfaces-paper">See publication details</a>
           </article>
         </div>
       </section>

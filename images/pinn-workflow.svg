@@ -1,49 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" width="760" height="328">
-  <title>Training a physics-informed neural network</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" width="800" height="490" role="img" aria-labelledby="title description">
+  <title id="title">How a physics-informed neural network learns</title>
+  <desc id="description">A network maps coordinates to a field. Automatic differentiation supplies derivatives for the governing equations. Errors in the equations, prescribed conditions and optional observations form a loss used to update the network.</desc>
   <defs>
-    <linearGradient id="field">
-      <stop stop-color="#549aff"/>
-      <stop offset=".52" stop-color="#50e2d6"/>
-      <stop offset="1" stop-color="#ffd188"/>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#102f3e"/><stop offset="1" stop-color="#091c2a"/>
     </linearGradient>
-    <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="2.5" fill="#8fd3ff"/>
+    <linearGradient id="spectrum" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#4359aa"/><stop offset=".35" stop-color="#238ac2"/>
+      <stop offset=".65" stop-color="#30c1ad"/><stop offset="1" stop-color="#ffce7a"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0H20" stroke="#6494aa" stroke-opacity=".2" fill="none"/>
     </pattern>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path fill="#50e2d6" d="M0 0L10 5 0 10Z"/>
+      <path fill="#58e1d2" d="M0 0L10 5 0 10Z"/>
     </marker>
-    <g id="layer" fill="#0e2430" stroke="#50e2d6" stroke-width="3">
-      <circle cy="74" r="7"/><circle cy="108" r="7"/><circle cy="142" r="7"/>
+    <g id="layer" fill="#123345" stroke="#58e1d2" stroke-width="2">
+      <circle cy="67" r="6"/><circle cy="94" r="6"/><circle cy="121" r="6"/>
+      <circle cy="148" r="6"/><circle cy="175" r="6"/>
     </g>
-    <path id="connections" d="M0 74L50 74 0 108 50 108 0 142 50 142 0 74 50 108 0 108 50 142M0 142L50 74"/>
+    <g id="edges">
+      <path d="M0 67H48M0 94H48M0 121H48M0 148H48M0 175H48"/>
+      <path d="M0 67L48 94 0 121 48 148 0 175M0 175L48 121 0 67 48 175 0 94 48 67 0 148 48 94"/>
+    </g>
+    <clipPath id="field"><rect x="594" y="64" width="164" height="114" rx="7"/></clipPath>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #f4fbff; font-size: 19px }
+      .label { font: bold 14px monospace; letter-spacing: 1.4px; fill: #72eadc }
+      .note { font-size: 16px; fill: #c1d7e3 }
+      .math { font: italic 22px Georgia, serif; fill: #ffd391 }
+      .flow { fill: none; stroke: #58e1d2; stroke-width: 2.2; marker-end: url(#arrow) }
+    </style>
   </defs>
-  <rect x="1" y="1" width="758" height="326" rx="14" fill="#0e2430" stroke="#31515e" stroke-width="2"/>
-  <path d="M52 148V66H196V148Z" fill="url(#points)" stroke="#8fd3ff" stroke-width="2"/>
-  <path d="M52 66V148M196 66V148" stroke="#ffd188" stroke-width="5"/>
-  <g stroke="#78aabb" fill="none" stroke-width="1.4">
-    <use href="#connections" x="330"/><use href="#connections" x="380"/>
-    <path d="M290 108L330 74M290 108H330M290 108L330 142M430 74L470 108 430 142M430 108H470"/>
+  <rect x="1" y="1" width="798" height="488" rx="18" fill="url(#panel)" stroke="#335465" stroke-width="2"/>
+  <rect x="2" y="2" width="796" height="204" rx="18" fill="url(#grid)"/>
+  <g text-anchor="middle">
+    <text class="label" x="124" y="36">01 / INPUTS</text>
+    <text class="label" x="400" y="36">02 / NEURAL NETWORK</text>
+    <text class="label" x="676" y="36">03 / PREDICTION</text>
   </g>
-  <use href="#layer" x="330"/><use href="#layer" x="380"/><use href="#layer" x="430"/>
-  <circle cx="290" cy="108" r="8" fill="#8fd3ff"/>
-  <circle cx="470" cy="108" r="8" fill="#ffd188"/>
-  <path d="M566 66C626 66 667 84 710 117L692 150C644 116 616 110 566 110Z" fill="url(#field)"/>
-  <path d="M566 66H710V110H566Z" fill="none" stroke="#eefcff" stroke-dasharray="4 5" stroke-width="1.5"/>
-  <g stroke="#50e2d6" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
-    <path d="M218 108H264"/><path d="M496 108H542"/>
-    <path d="M638 242V280H380V242"/>
-  </g>
-  <g text-anchor="middle" font-family="Arial, sans-serif">
-    <g font-size="21" font-weight="bold" fill="#f3f8fa">
-      <text x="124" y="191">Sample points</text>
-      <text x="380" y="191">Predict a field</text>
-      <text x="638" y="191">Check physics</text>
+  <g transform="translate(43 65)">
+    <path d="M0 0H160V112H0Z" fill="#102539" stroke="#81baff" stroke-dasharray="4 4"/>
+    <g fill="#85c5ff">
+      <circle cx="15" cy="22" r="3"/><circle cx="35" cy="13" r="3"/><circle cx="61" cy="24" r="3"/>
+      <circle cx="93" cy="13" r="3"/><circle cx="117" cy="27" r="3"/><circle cx="143" cy="15" r="3"/>
+      <circle cx="29" cy="48" r="3"/><circle cx="48" cy="38" r="3"/><circle cx="79" cy="43" r="3"/>
+      <circle cx="104" cy="51" r="3"/><circle cx="140" cy="43" r="3"/><circle cx="12" cy="68" r="3"/>
+      <circle cx="54" cy="60" r="3"/><circle cx="73" cy="79" r="3"/><circle cx="120" cy="69" r="3"/>
+      <circle cx="150" cy="84" r="3"/><circle cx="94" cy="88" r="3"/><circle cx="24" cy="94" r="3"/>
+      <circle cx="46" cy="81" r="3"/><circle cx="126" cy="97" r="3"/><circle cx="62" cy="99" r="3"/>
     </g>
-    <g font-size="16" fill="#c2dbe4">
-      <text x="124" y="218">Interior and boundary</text>
-      <text x="380" y="218">Neural network</text>
-      <text x="638" y="218">Equations and constraints</text>
-    </g>
-    <text x="509" y="307" fill="#50e2d6" font-size="17">Update weights to reduce error</text>
+    <path d="M0 0V112H160V0" fill="none" stroke="#ffd391" stroke-width="4" stroke-dasharray="4 12"/>
   </g>
+  <g fill="none" stroke="#76aabb" stroke-opacity=".55">
+    <use href="#edges" x="352"/><use href="#edges" x="400"/>
+    <path d="M304 101L352 67M304 101L352 94M304 101L352 121M304 101L352 148M304 101L352 175
+             M304 141L352 67M304 141L352 94M304 141L352 121M304 141L352 148M304 141L352 175
+             M496 121L448 67M496 121L448 94M496 121H448M496 121L448 148M496 121L448 175"/>
+    <path d="M304 101L352 94 400 148 448 121H496" stroke="#69fff0" stroke-opacity="1" stroke-width="2"/>
+  </g>
+  <use href="#layer" x="352"/><use href="#layer" x="400"/><use href="#layer" x="448"/>
+  <g fill="#8ac5ff"><circle cx="304" cy="101" r="8"/><circle cx="304" cy="141" r="8"/></g>
+  <circle cx="496" cy="121" r="8" fill="#ffd391"/>
+  <g clip-path="url(#field)">
+    <rect x="594" y="64" width="164" height="114" fill="url(#spectrum)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".65" transform="rotate(-30 676 121)">
+      <ellipse cx="748" cy="107" rx="31" ry="17"/>
+      <ellipse cx="748" cy="107" rx="49" ry="28"/>
+      <ellipse cx="748" cy="107" rx="66" ry="39"/>
+      <ellipse cx="748" cy="107" rx="84" ry="51"/>
+      <ellipse cx="748" cy="107" rx="103" ry="64"/>
+      <ellipse cx="748" cy="107" rx="124" ry="78"/>
+      <ellipse cx="748" cy="107" rx="144" ry="94"/>
+      <ellipse cx="748" cy="107" rx="168" ry="108"/>
+    </g>
+  </g>
+  <path class="flow" d="M224 121H279"/>
+  <path class="flow" d="M521 121H576"/>
+  <g text-anchor="middle">
+    <text x="124" y="212">Sample coordinates</text>
+    <text x="400" y="212">Learn a function</text>
+    <text x="676" y="212">Physical field</text>
+    <text class="math" x="124" y="241">(x, t)</text>
+    <text class="math" x="400" y="241">f<tspan baseline-shift="sub" font-size="15">θ</tspan></text>
+    <text class="math" x="676" y="241">u<tspan baseline-shift="sub" font-size="15">θ</tspan>(x, t)</text>
+  </g>
+  <path class="flow" d="M676 254V275"/>
+  <rect x="453" y="284" width="324" height="146" rx="12" fill="#0a1d2a" stroke="#396173"/>
+  <rect x="23" y="284" width="324" height="146" rx="12" fill="#0a1d2a" stroke="#396173"/>
+  <g text-anchor="middle">
+    <text x="615" y="312" class="label">04 / PHYSICS CHECKS</text>
+    <text x="615" y="343">Automatic differentiation</text>
+    <text x="615" y="375" class="math">∂u/∂t, ∇u, ∇²u, …</text>
+    <text x="615" y="407" class="note">Evaluate equation residuals</text>
+    <text x="185" y="312" class="label">05 / TRAINING LOSS</text>
+    <text x="185" y="343">Combine weighted errors</text>
+    <text x="185" y="375" class="note">Equations + prescribed conditions</text>
+    <text x="185" y="404" class="note">+ measurements when available</text>
+  </g>
+  <path class="flow" d="M440 356H360"/>
+  <path class="flow" d="M185 430V460H18Q10 460 10 452V274Q10 266 18 266H390Q400 266 400 255"/>
+  <text x="207" y="466" class="note">Update weights θ to reduce loss</text>
 </svg>

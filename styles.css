@@ -427,13 +427,32 @@ article h4 {
   padding: 0.4rem;
 }
 
+.simulations figure {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
 .simulations video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: contain;
-  background: #080f15;
-  border-radius: 0.5rem;
+  /* Match the simulations' backdrop without cropping axes or color scales. */
+  background: #515870;
+}
+
+.simulations figcaption {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  line-height: 1.45;
+}
+
+.simulations strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
 }
 
 @media (max-width: 38rem) {

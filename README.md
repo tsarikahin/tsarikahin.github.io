@@ -10,7 +10,7 @@ Double-click `index.html` to open it in your browser. No build step or dependenc
 
 - Edit `index.html` to change the introduction, education, work experience, or selected publications.
 - Keep each Work Experience bullet in its own list item and in the same order as the CV.
-- Edit `styles.css` for layout and typography. The colors are grouped at the top.
+- Edit `styles.css` for layout and typography. The colors are grouped at the top. When publishing CSS changes, increment the `?v=` number in the stylesheet link in `index.html` so returning visitors request the new styles.
 - The profile card uses `images/tarik-sahin.jpg`. After replacing it, check the crop on mobile and desktop.
 - To add a research or personal project, copy an `<article>` in `#projects`. Give it a unique `id`, label the topic, and explain the problem, approach, and result. Link to the paper, code, or demo when available.
 - Put web-sized figures in `images/`. Include dimensions, descriptive alt text, and a caption. Use the digital twin's `<details>` pattern for optional animations.

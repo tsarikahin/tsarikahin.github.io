@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" width="760" height="328">
+  <title>Training a physics-informed neural network</title>
+  <defs>
+    <linearGradient id="field">
+      <stop stop-color="#549aff"/>
+      <stop offset=".52" stop-color="#50e2d6"/>
+      <stop offset="1" stop-color="#ffd188"/>
+    </linearGradient>
+    <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#8fd3ff"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#50e2d6" d="M0 0L10 5 0 10Z"/>
+    </marker>
+    <g id="layer" fill="#0e2430" stroke="#50e2d6" stroke-width="3">
+      <circle cy="74" r="7"/><circle cy="108" r="7"/><circle cy="142" r="7"/>
+    </g>
+    <path id="connections" d="M0 74L50 74 0 108 50 108 0 142 50 142 0 74 50 108 0 108 50 142M0 142L50 74"/>
+  </defs>
+  <rect x="1" y="1" width="758" height="326" rx="14" fill="#0e2430" stroke="#31515e" stroke-width="2"/>
+  <path d="M52 148V66H196V148Z" fill="url(#points)" stroke="#8fd3ff" stroke-width="2"/>
+  <path d="M52 66V148M196 66V148" stroke="#ffd188" stroke-width="5"/>
+  <g stroke="#78aabb" fill="none" stroke-width="1.4">
+    <use href="#connections" x="330"/><use href="#connections" x="380"/>
+    <path d="M290 108L330 74M290 108H330M290 108L330 142M430 74L470 108 430 142M430 108H470"/>
+  </g>
+  <use href="#layer" x="330"/><use href="#layer" x="380"/><use href="#layer" x="430"/>
+  <circle cx="290" cy="108" r="8" fill="#8fd3ff"/>
+  <circle cx="470" cy="108" r="8" fill="#ffd188"/>
+  <path d="M566 66C626 66 667 84 710 117L692 150C644 116 616 110 566 110Z" fill="url(#field)"/>
+  <path d="M566 66H710V110H566Z" fill="none" stroke="#eefcff" stroke-dasharray="4 5" stroke-width="1.5"/>
+  <g stroke="#50e2d6" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M218 108H264"/><path d="M496 108H542"/>
+    <path d="M638 242V280H380V242"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif">
+    <g font-size="21" font-weight="bold" fill="#f3f8fa">
+      <text x="124" y="191">Sample points</text>
+      <text x="380" y="191">Predict a field</text>
+      <text x="638" y="191">Check physics</text>
+    </g>
+    <g font-size="16" fill="#c2dbe4">
+      <text x="124" y="218">Interior and boundary</text>
+      <text x="380" y="218">Neural network</text>
+      <text x="638" y="218">Equations and constraints</text>
+    </g>
+    <text x="509" y="307" fill="#50e2d6" font-size="17">Update weights to reduce error</text>
+  </g>
+</svg>

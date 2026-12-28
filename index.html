@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tarik Sahin, Data &amp; AI Engineer. Selected research on physics-informed neural networks and surrogate modeling.">
   <title>Tarik Sahin | Data &amp; AI Engineer</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body id="top">
   <header class="site-header">
@@ -15,6 +15,7 @@
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#side-projects">Side projects</a>
         <a href="#research">Publications</a>
       </nav>
     </div>
@@ -360,6 +361,49 @@
               <figcaption>We envisioned an app that would show collection teams which compartments needed emptying. Once emptied, the bins would be ready for the next round of sorting.</figcaption>
             </figure>
           </details>
+        </div>
+      </section>
+
+      <section id="side-projects" aria-labelledby="side-projects-heading">
+        <h2 id="side-projects-heading">Side projects</h2>
+        <div class="side-projects">
+          <article>
+            <p class="eyebrow">Local visual search</p>
+            <h3>Remi</h3>
+            <figure>
+              <a href="images/remi-search.png">
+                <img src="images/remi-search.png" width="1440" height="900" loading="lazy" alt="Remi ranks the turbine mesh first in a search across 12 sample images.">
+              </a>
+              <figcaption>Searching my project images in Remi&rsquo;s LocalVision interface.</figcaption>
+            </figure>
+            <p>I built Remi to find photos and screenshots when I remember what they show but not where I saved them. The search runs on your computer without uploading your files.</p>
+            <blockquote>&ldquo;A turbine with blades&rdquo;</blockquote>
+            <p>Describe the scene in English, Turkish or German, or start with a photo to find similar images. You can narrow the results by date or location.</p>
+            <details>
+              <summary>How Remi searches</summary>
+              <p>SigLIP 2 turns images and search phrases into numerical representations that Remi compares using FAISS. Optional optical character recognition (OCR) also lets you find a screenshot by text inside it, such as an invoice number.</p>
+              <p>The Python backend updates the index only when files change. A Flutter interface lets you browse results without modifying the originals.</p>
+            </details>
+          </article>
+          <article>
+            <p class="eyebrow">Engineering simulation</p>
+            <h3>SimAssist</h3>
+            <figure>
+              <a href="images/simassist-workspace.png">
+                <img src="images/simassist-workspace.png" width="1600" height="1000" loading="lazy" alt="SimAssist workspace showing a 3D sample mesh between the project explorer and the AI assistant.">
+              </a>
+              <figcaption>Inspecting a sample mesh in the 3D viewer.</figcaption>
+            </figure>
+            <p>I&rsquo;m building SimAssist to guide engineers through finite element analysis, from preparing a CAD model to running a simulation and checking the results.</p>
+            <blockquote>&ldquo;Mesh this part with tetrahedra between 0.5 and 1 mm.&rdquo;</blockquote>
+            <p>Attach a STEP file in chat, describe the mesh you need and inspect it in 3D. You can adjust the settings and compare mesh versions without overwriting the original model.</p>
+            <details>
+              <summary>How SimAssist builds a mesh</summary>
+              <p>The assistant asks about missing units, element types or sizes rather than guessing. The Python backend validates the settings, converts lengths to millimeters and uses Gmsh to generate the mesh.</p>
+              <p>The model receives geometry information rather than the raw CAD file. You can review mesh quality before deciding whether to refine it.</p>
+            </details>
+            <a href="https://github.com/tsarikahin/simassist">View SimAssist on GitHub &nearr;</a>
+          </article>
         </div>
       </section>
 

@@ -643,6 +643,7 @@ figcaption {
 }
 
 .beam-results,
+.aircraft-figures,
 .simulations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -651,8 +652,32 @@ figcaption {
 }
 
 .beam-results figure,
+.aircraft-figures figure,
 .simulations figure {
   margin: 0;
+}
+
+.aircraft-figures {
+  max-width: 37rem;
+  margin-inline: auto;
+}
+
+.aircraft-figures img {
+  aspect-ratio: 5 / 4;
+  object-fit: contain;
+  background: white;
+}
+
+.vtol-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vtol-gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.vtol-gallery figure:first-child img {
+  aspect-ratio: auto;
 }
 
 .beam-results img {
@@ -691,6 +716,11 @@ figcaption {
 }
 
 @media (max-width: 38rem) {
+  .aircraft-figures {
+    max-width: 18rem;
+    grid-template-columns: 1fr;
+  }
+
   .simulations {
     grid-template-columns: 1fr;
   }

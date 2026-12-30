@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tarik Sahin, Data &amp; AI Engineer. Selected research on physics-informed neural networks and surrogate modeling.">
   <title>Tarik Sahin | Data &amp; AI Engineer</title>
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body id="top">
   <header class="site-header">
@@ -27,7 +27,7 @@
         <div class="intro">
           <p class="eyebrow">Tarik Sahin &nbsp;/&nbsp; Data &amp; AI Engineer</p>
           <h1>Applied AI &amp;<br> computational<br> engineering.</h1>
-          <p class="lead">I build AI agents and multimodal data pipelines for production. In my doctoral research, I used physics-informed neural networks (PINNs) and surrogate models to solve problems in contact mechanics.</p>
+          <p class="lead">I build AI agents and multimodal data pipelines for production. In my doctoral research, I used physics-informed neural networks (PINNs) and surrogate models to solve problems in computational engineering.</p>
           <div class="actions">
             <a href="#projects">Explore my work <span aria-hidden="true">&darr;</span></a>
             <a href="#research">Publications <span aria-hidden="true">&searr;</span></a>
@@ -91,7 +91,7 @@
               <li>Applied machine learning and deep learning to solve complex engineering problems</li>
               <li>Built automated data pipelines and ML&ndash;DL&ndash;Data workflows</li>
               <li>Used data-driven methods to integrate domain knowledge into models (explainable AI)</li>
-              <li>Development of in-house ML frameworks (Python): DeepSim, pinns_for_comp_mech</li>
+              <li>Created two in-house Python frameworks during my PhD: <a href="https://github.com/imcs-compsim/deep_sim">DeepSim</a> and <a href="https://github.com/imcs-compsim/pinns_for_comp_mech">PINNs for Computational Mechanics</a>.</li>
             </ul>
           </li>
           <li>
@@ -180,9 +180,9 @@
             <p>A physics-informed neural network (PINN) learns how a physical quantity varies across space and, when relevant, over time. Instead of relying on measurements alone, it also learns from the governing equations and the conditions prescribed at the boundaries or at the start of the process.</p>
             <figure>
               <a href="images/pinn-workflow.svg">
-                <img src="images/pinn-workflow.svg" width="800" height="490" loading="lazy" alt="PINN training loop: coordinates enter a network that predicts a field. Automatic differentiation provides derivatives for physics checks. Equation, condition and optional measurement errors guide weight updates.">
+                <img src="images/pinn-workflow.svg" width="800" height="490" loading="lazy" alt="PINN training loop: the network predicts a field from coordinates. The mean squared heat equation residual becomes the physics loss. A weighted sum of physics, condition and optional data losses guides network updates.">
               </a>
-              <figcaption>One way to train a PINN. The residual measures how far the prediction is from satisfying an equation. Training adjusts the network weights to reduce the combined errors. Open the diagram for a closer look.</figcaption>
+              <figcaption>The <strong>physics loss</strong> penalizes violations of the heat equation. Training balances it with initial and boundary conditions (IC/BC) and optional measurements.</figcaption>
             </figure>
             <h4>From bending to contact</h4>
             <p>These four examples from my doctoral work show how displacement and stress change as structures deform. Play each simulation independently or open it full screen to inspect the color scale.</p>
@@ -204,6 +204,8 @@
                 <figcaption><strong>Ring contact</strong>Vertical stress</figcaption>
               </figure>
             </div>
+            <h4>Research software</h4>
+            <p>During my PhD, I created <a href="https://github.com/imcs-compsim/pinns_for_comp_mech">PINNs for Computational Mechanics</a>, a Python framework built on DeepXDE. Its examples range from beam bending to contact between an elastic block and a rigid surface.</p>
             <a href="#pinns-paper">Related paper: forward and inverse contact problems</a>
           </details>
 
@@ -282,6 +284,8 @@
               </a>
               <figcaption>From simulated surfaces to model predictions. Open the diagram to see each step.</figcaption>
             </figure>
+            <h4>Research software</h4>
+            <p>I created <a href="https://github.com/imcs-compsim/deep_sim">DeepSim</a> during my PhD to automate finite element and boundary element simulations. The Python package connects those simulations to machine learning models that predict quantities of interest.</p>
             <a href="#rough-surfaces-paper">See publication details</a>
           </details>
 
@@ -360,6 +364,93 @@
               </div>
               <figcaption>We envisioned an app that would show collection teams which compartments needed emptying. Once emptied, the bins would be ready for the next round of sorting.</figcaption>
             </figure>
+          </details>
+
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/vtol-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">Bachelor&rsquo;s thesis &middot; Middle East Technical University &middot; 2017</span>
+                <span>How can a fixed-wing drone take off and land without a runway?</span>
+              </h3>
+            </summary>
+            <span id="vtol"></span>
+            <p>For our bachelor&rsquo;s thesis, my four-person team designed and built an unmanned aircraft capable of vertical takeoff and landing (VTOL). Our goal was to monitor traffic flow in densely populated cities. Boeing funded the project, which had a budget of $5,000.</p>
+            <div class="aircraft-figures vtol-gallery">
+              <figure>
+                <a href="images/vtol-cad.jpg">
+                  <img src="images/vtol-cad.jpg" width="1224" height="662" loading="lazy" alt="CATIA model of the fixed-wing aircraft with two long booms supporting the motors and inverted V-tail.">
+                </a>
+                <figcaption><strong>Design.</strong> We modeled the wing, fuselage and motor layout in CATIA V5.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/vtol-team.jpg">
+                  <img src="images/vtol-team.jpg" width="900" height="720" loading="lazy" alt="Four team members gathered around the assembled aircraft on a picnic table.">
+                </a>
+                <figcaption><strong>Our thesis team.</strong> The four of us with the completed prototype.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/vtol-prototype.jpg">
+                  <img src="images/vtol-prototype.jpg" width="900" height="720" loading="lazy" alt="The prototype on grass with four horizontal propellers and a radio controller nearby.">
+                </a>
+                <figcaption><strong>Vertical lift.</strong> Four rotors let the aircraft lift off without a takeoff run.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/vtol-flight.jpg">
+                  <img src="images/vtol-flight.jpg" width="603" height="483" loading="lazy" alt="The prototype airborne in front of trees, viewed head-on from the ground.">
+                </a>
+                <figcaption><strong>First flight.</strong> Our prototype flew successfully for the first time in September 2017.</figcaption>
+              </figure>
+            </div>
+            <p><small>CAD rendering and first flight photo from teammate Berk Hakbilen&rsquo;s <cite>Academic Project Portfolio</cite>.</small></p>
+          </details>
+
+          <details class="project">
+            <summary>
+              <h3>
+                <img src="images/business-jet-preview.jpg" width="96" height="96" alt="">
+                <span class="eyebrow">Bachelor&rsquo;s project &middot; Middle East Technical University &middot; 2017 AIAA competition</span>
+                <span>Could our light business jet fly 2,500 nautical miles nonstop?</span>
+              </h3>
+            </summary>
+            <span id="business-jet"></span>
+            <p>For the AIAA aircraft design competition, my aerospace engineering team set out to design a light business jet with a minimum range of 2,500 nautical miles.</p>
+            <h4>Our design tasks</h4>
+            <ul>
+              <li>Developed six- and eight-passenger jet concepts to meet competition requirements.</li>
+              <li>Modeled internal and external components in CAD using OpenVSP.</li>
+              <li>Selected an airfoil, optimized takeoff weight and analyzed center-of-gravity shifts.</li>
+              <li>Calculated drag, lift and pitching moment coefficients.</li>
+              <li>Estimated thrust requirements and selected turbofan engines.</li>
+            </ul>
+            <div class="aircraft-figures">
+              <figure>
+                <a href="images/business-jet-views.png">
+                  <img src="images/business-jet-views.png" width="612" height="390" loading="lazy" alt="Top, front and side drawings showing the wing sweep, engine positions and landing gear.">
+                </a>
+                <figcaption><strong>Three-view drawing.</strong> The six-passenger jet seen from above, from the front and from the side.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/business-jet.png">
+                  <img src="images/business-jet.png" width="480" height="360" loading="lazy" alt="Isometric CAD view of the jet with swept wings, winglets, two rear-mounted engines and a T-tail.">
+                </a>
+                <figcaption><strong>Aircraft layout.</strong> Our design paired swept wings with two rear-mounted engines and a T-tail.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/business-jet-cabin.jpg">
+                  <img src="images/business-jet-cabin.jpg" width="710" height="400" loading="lazy" alt="Cutaway rendering of the cabin with cream seats, oval windows and wood cabinetry.">
+                </a>
+                <figcaption><strong>Cabin interior.</strong> The cutaway shows how we arranged six seats around a central aisle.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/business-jet-fuel.png">
+                  <img src="images/business-jet-fuel.png" width="484" height="389" loading="lazy" alt="Top view showing the wing fuel tanks in green and the central fuselage tank in red.">
+                </a>
+                <figcaption><strong>Fuel placement.</strong> We calculated how the center of gravity shifted across four combinations of passengers, baggage and fuel.</figcaption>
+              </figure>
+            </div>
+            <p><small>Three-view drawing and cabin rendering from teammate Berk Hakbilen&rsquo;s <cite>Academic Project Portfolio</cite>.</small></p>
+            <p>For the six-passenger design, we estimated a range of 2,582 nautical miles, 82 nautical miles beyond the competition target.</p>
           </details>
         </div>
       </section>

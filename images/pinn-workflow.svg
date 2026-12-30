@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" width="800" height="490" role="img" aria-labelledby="title description">
   <title id="title">How a physics-informed neural network learns</title>
-  <desc id="description">A network maps coordinates to a field. Automatic differentiation supplies derivatives for the governing equations. Errors in the equations, prescribed conditions and optional observations form a loss used to update the network.</desc>
+  <desc id="description">A network predicts a physical field from coordinates. For the heat equation, automatic differentiation gives the derivatives needed to compute the residual. Its mean square is the physics loss. Training minimizes a weighted sum of physics, condition and optional data losses.</desc>
   <defs>
     <linearGradient id="panel" x2="1" y2="1">
       <stop stop-color="#102f3e"/><stop offset="1" stop-color="#091c2a"/>
@@ -29,6 +29,7 @@
       .label { font: bold 14px monospace; letter-spacing: 1.4px; fill: #72eadc }
       .note { font-size: 16px; fill: #c1d7e3 }
       .math { font: italic 22px Georgia, serif; fill: #ffd391 }
+      .sub { font: 14px Arial, sans-serif; baseline-shift: sub }
       .flow { fill: none; stroke: #58e1d2; stroke-width: 2.2; marker-end: url(#arrow) }
     </style>
   </defs>
@@ -78,27 +79,23 @@
   <path class="flow" d="M224 121H279"/>
   <path class="flow" d="M521 121H576"/>
   <g text-anchor="middle">
-    <text x="124" y="212">Sample coordinates</text>
-    <text x="400" y="212">Learn a function</text>
-    <text x="676" y="212">Physical field</text>
-    <text class="math" x="124" y="241">(x, t)</text>
-    <text class="math" x="400" y="241">f<tspan baseline-shift="sub" font-size="15">θ</tspan></text>
-    <text class="math" x="676" y="241">u<tspan baseline-shift="sub" font-size="15">θ</tspan>(x, t)</text>
+    <text class="math" x="124" y="220">(x, t)</text>
+    <text class="math" x="400" y="220">f<tspan class="sub">θ</tspan></text>
+    <text class="math" x="676" y="220">u<tspan class="sub">θ</tspan>(x, t)</text>
   </g>
-  <path class="flow" d="M676 254V275"/>
+  <path class="flow" d="M676 237V275"/>
   <rect x="453" y="284" width="324" height="146" rx="12" fill="#0a1d2a" stroke="#396173"/>
   <rect x="23" y="284" width="324" height="146" rx="12" fill="#0a1d2a" stroke="#396173"/>
   <g text-anchor="middle">
-    <text x="615" y="312" class="label">04 / PHYSICS CHECKS</text>
-    <text x="615" y="343">Automatic differentiation</text>
-    <text x="615" y="375" class="math">∂u/∂t, ∇u, ∇²u, …</text>
-    <text x="615" y="407" class="note">Evaluate equation residuals</text>
+    <text x="615" y="312" class="label">04 / PHYSICS LOSS</text>
+    <text x="615" y="354" class="math">r = ∂u<tspan class="sub">θ</tspan>/∂t − α∇²u<tspan class="sub">θ</tspan></text>
+    <text x="615" y="401" class="math">L<tspan class="sub">phys</tspan> = (1/N) ∑ r<tspan class="sub">i</tspan>²</text>
     <text x="185" y="312" class="label">05 / TRAINING LOSS</text>
-    <text x="185" y="343">Combine weighted errors</text>
-    <text x="185" y="375" class="note">Equations + prescribed conditions</text>
-    <text x="185" y="404" class="note">+ measurements when available</text>
+    <text x="185" y="354" class="math">L = λ₁L<tspan class="sub">phys</tspan> + λ₂L<tspan class="sub">IC/BC</tspan> + λ₃L<tspan class="sub">data</tspan></text>
+    <path d="M91 374V411H279" fill="none" stroke="#76aabb" stroke-width="1.5"/>
+    <path d="M96 374C113 392 120 382 135 395S159 392 177 400 217 402 231 405L274 407" fill="none" stroke="#58e1d2" stroke-width="2.5"/>
   </g>
   <path class="flow" d="M440 356H360"/>
-  <path class="flow" d="M185 430V460H18Q10 460 10 452V274Q10 266 18 266H390Q400 266 400 255"/>
-  <text x="207" y="466" class="note">Update weights θ to reduce loss</text>
+  <path class="flow" d="M185 430V460H18Q10 460 10 452V274Q10 266 18 266H390Q400 266 400 237"/>
+  <text x="207" y="466" class="math">θ ← θ − η∇<tspan class="sub">θ</tspan>L</text>
 </svg>

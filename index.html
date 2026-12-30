@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tarik Sahin, Data &amp; AI Engineer. Selected research on physics-informed neural networks and surrogate modeling.">
   <title>Tarik Sahin | Data &amp; AI Engineer</title>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body id="top">
   <header class="site-header">
@@ -147,21 +147,22 @@
           <details class="project">
             <summary>
               <h3>
-                <img src="images/assistant-workflow.svg#svgView(viewBox(232,-30,216,216))" width="96" height="96" alt="">
-                <span class="eyebrow">Enterprise AI &amp; backend engineering</span>
-                <span>How does an AI assistant answer questions about company documents?</span>
+                <img src="images/assistant-workflow.svg#svgView(viewBox(348,98,104,104))" width="96" height="96" alt="">
+                <span class="eyebrow">Enterprise AI &middot; Agentic workflows &amp; RAG</span>
+                <span>When does an AI assistant need a multi-step workflow?</span>
               </h3>
             </summary>
             <span id="ai-assistant"></span>
-            <p>I build the backend of an AI assistant using Python, FastAPI and Azure OpenAI. Instead of relying on the model&rsquo;s training alone, the assistant searches company documents for relevant passages and uses them to answer the question. This approach is called retrieval-augmented generation (RAG).</p>
+            <p>I build and operate the Python backend of an enterprise AI assistant. I use FastAPI to stream responses, Microsoft Agent Framework to orchestrate tool calls and Azure OpenAI for inference. I also build multimodal RAG pipelines for documents, Excel spreadsheets and images.</p>
+            <p>I use the case summary and recent chat history to route each question. When the answer is already in that context, the assistant can skip retrieval. For a comparison across sources, the agent can inspect the evidence, refine its search and call tools again before answering.</p>
             <figure>
               <a href="images/assistant-workflow.svg">
-                <img src="images/assistant-workflow.svg" width="680" height="300" alt="A question reaches an AI agent through FastAPI. The agent can search documents, analyze files or call other tools, then stream an answer back to the user.">
+                <img src="images/assistant-workflow.svg" width="800" height="620" alt="The agent interprets a question using the case summary and chat history. It can gather more evidence from text, images and Excel spreadsheets before streaming a cited answer. Langfuse, Grafana and Azure Monitor track the workflow.">
               </a>
-              <figcaption>Using Microsoft Agent Framework, I build workflows that let the agent choose tools and combine results across multiple steps. It can work with text, spreadsheets and images.</figcaption>
+              <figcaption><strong>Tool calls and evidence.</strong> Each result helps the agent decide whether to search again or answer with citations.</figcaption>
             </figure>
-            <h4>Performance benchmarks</h4>
-            <p>I trace model and tool calls to find slow or costly steps. Here&rsquo;s how the optimized workflows compared with the original versions.</p>
+            <h4>Optimizing the full workflow</h4>
+            <p>I trace model and tool calls across each request to pinpoint where time and tokens are spent. In benchmarks against the original workflows, the optimized versions achieved:</p>
             <ul class="benchmarks">
               <li><strong>69%</strong> lower inference costs</li>
               <li><strong>35%</strong> lower latency</li>

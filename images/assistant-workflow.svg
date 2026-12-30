@@ -1,38 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title">
-  <title id="title">From a user question to a streamed answer through an AI agent and its tools</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" role="img" aria-labelledby="title description">
+  <title id="title">Agent orchestration and multimodal RAG</title>
+  <desc id="description">The agent uses the case summary and chat history to interpret a question. If more evidence is needed, it can call tools to search text, images and Excel spreadsheets before streaming an answer with citations. Langfuse, Grafana and Azure Monitor provide monitoring across the workflow.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 8 4 0 8Z" fill="#50e2d6"/>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#102f3e"/><stop offset="1" stop-color="#091c2a"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0H20" fill="none" stroke="#6494aa" stroke-opacity=".18"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#58e1d2" d="M0 0L10 5 0 10Z"/>
     </marker>
+    <style>
+      text { font: 19px Arial, sans-serif; text-anchor: middle; fill: #f4fbff }
+      .label { font: bold 15px monospace; letter-spacing: 1px; fill: #72eadc }
+      .note { font-size: 16px; fill: #c1d7e3 }
+      .flow { fill: none; stroke: #58e1d2; stroke-width: 2.2; marker-end: url(#arrow) }
+    </style>
   </defs>
-  <rect width="680" height="300" rx="10" fill="#0e2430"/>
-  <g fill="none" stroke="#50e2d6" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M183 62H247"/>
-    <path d="M433 62H497"/>
-    <path d="M340 98V184"/>
-    <path d="M340 139H120Q110 139 110 149V184"/>
-    <path d="M340 139H560Q570 139 570 149V184"/>
+  <rect x="1" y="1" width="798" height="618" rx="18" fill="url(#panel)" stroke="#335465" stroke-width="2"/>
+  <rect x="2" y="2" width="796" height="260" rx="18" fill="url(#grid)"/>
+  <g fill="#091e2c" stroke="#396173" stroke-width="2">
+    <rect x="185" y="18" width="200" height="48" rx="12"/>
+    <rect x="415" y="18" width="200" height="48" rx="12"/>
   </g>
-  <g fill="#071720" stroke="#497786">
-    <rect x="18" y="30" width="165" height="64" rx="32"/>
-    <rect x="497" y="30" width="165" height="64" rx="32"/>
-    <rect x="247" y="18" width="186" height="88" rx="12" fill="#103437" stroke="#50e2d6"/>
-    <rect x="14" y="184" width="192" height="96" rx="10"/>
-    <rect x="244" y="184" width="192" height="96" rx="10"/>
-    <rect x="474" y="184" width="192" height="96" rx="10"/>
+  <g fill="none" stroke="#94caff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 30H224V54H204ZM209 36H219M209 42H219M209 48H215"/>
+    <path d="M435 42a11 11 0 1 1 3 8M435 35V42H442M446 35V42L452 45"/>
   </g>
-  <g font-family="system-ui, sans-serif" text-anchor="middle" font-size="21" fill="#f3f8fa">
-    <text x="101" y="69">Question</text>
-    <text x="340" y="57" font-weight="bold" fill="#50e2d6">AI agent</text>
-    <text x="340" y="84" font-size="17" fill="#b1c6cf">Azure OpenAI</text>
-    <text x="580" y="57">Streamed<tspan x="580" dy="23">answer</tspan></text>
-    <g fill="none" stroke="#50e2d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="106" cy="215" r="12"/>
-      <path d="M115 224l10 10M328 232v-29h16l8 8v21zM344 203v9h8M334 219h12M334 225h8"/>
-      <path d="M560 208l-10 10 10 10M580 208l10 10-10 10M574 203l-8 30"/>
-    </g>
-    <text x="110" y="261">Search documents</text>
-    <text x="340" y="261">Analyze files</text>
-    <text x="570" y="261">Call tools</text>
+  <text x="302" y="49">Case summary</text>
+  <text x="533" y="49">Chat history</text>
+  <path class="flow" d="M337 66V96"/>
+  <path class="flow" d="M463 66V96"/>
+  <g transform="translate(0 80)">
+  <g fill="#091e2c" stroke="#396173" stroke-width="2">
+    <path d="M72 37H190Q202 37 202 49V91Q202 103 190 103H106L86 117V103H72Q60 103 60 91V49Q60 37 72 37Z"/>
+    <rect x="598" y="37" width="142" height="66" rx="12"/>
+    <rect x="284" y="18" width="232" height="164" rx="16" fill="#103437" stroke="#58e1d2"/>
+    <rect x="25" y="286" width="232" height="151" rx="12"/>
+    <rect x="284" y="286" width="232" height="151" rx="12"/>
+    <rect x="543" y="286" width="232" height="151" rx="12"/>
+  </g>
+  <g fill="none" stroke="#94caff" stroke-width="5" stroke-linecap="round">
+    <path d="M82 59H150M82 80H132M619 59H715M619 80H677"/>
+  </g>
+  <text x="178" y="82" style="font:bold 32px Arial;fill:#ffd391">?</text>
+  <text x="705" y="86" style="fill:#ffd391">[1]</text>
+  <text x="131" y="145">Question</text>
+  <text x="131" y="169" class="note">FastAPI</text>
+  <text x="669" y="145">Streamed answer</text>
+  <text x="669" y="169" class="note">Source citations</text>
+  <path class="flow" d="M214 70H271"/>
+  <path class="flow" d="M529 70H586"/>
+  <g stroke="#58e1d2" stroke-width="2.5" fill="#123345">
+    <path d="M359 47L441 93M359 93L441 47M400 38V102"/>
+    <circle cx="359" cy="47" r="7"/><circle cx="441" cy="47" r="7"/>
+    <circle cx="359" cy="93" r="7"/><circle cx="441" cy="93" r="7"/>
+    <circle cx="400" cy="38" r="6"/><circle cx="400" cy="102" r="6"/>
+    <circle cx="400" cy="70" r="18" fill="#ffd391" stroke="#103437"/>
+  </g>
+  <text x="400" y="137" class="label">AGENT ORCHESTRATION</text>
+  <text x="400" y="162" class="note">Azure OpenAI</text>
+  <path class="flow" d="M365 182V255"/>
+  <path class="flow" d="M435 255V182"/>
+  <text x="296" y="224">Tool calls</text>
+  <text x="503" y="224">Evidence</text>
+  <path d="M141 286V267Q141 255 153 255H647Q659 255 659 267V286M400 255V286" fill="none" stroke="#58e1d2" stroke-width="2.2"/>
+  <g stroke="#94caff" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M102 304H160L180 324V392H102ZM160 304V324H180"/>
+    <path d="M114 328H148M114 341H168M114 367H168M114 380H149"/>
+    <path d="M112 354H165" stroke="#ffd391" stroke-width="7"/>
+  </g>
+  <rect x="332" y="311" width="136" height="76" rx="6" fill="#163d58" stroke="#94caff" stroke-width="2"/>
+  <circle cx="432" cy="332" r="10" fill="#ffd391"/>
+  <path d="M335 381L377 330L418 381Z" fill="#619bd2"/>
+  <path d="M380 381L422 347L465 381Z" fill="#58c7bb"/>
+  <g fill="none" stroke="#72eadc" stroke-width="2">
+    <rect x="591" y="311" width="136" height="76" rx="5"/>
+    <path d="M591 330H727M591 349H727M591 368H727M636 311V387M681 311V387"/>
+    <path d="M592 312H726V329H592Z" fill="#72eadc" fill-opacity=".35" stroke="none"/>
+    <path d="M600 340H625M600 359H620M600 378H628M646 340H660M646 359H672M646 378H664M691 340H715M691 378H708" stroke-width="4"/>
+    <rect x="682" y="350" width="44" height="17" stroke="#ffd391" fill="#ffd391" fill-opacity=".25"/>
+  </g>
+  <text x="141" y="420">Text &amp; documents</text>
+  <text x="400" y="420">Images</text>
+  <text x="659" y="420">Excel spreadsheets</text>
+  </g>
+  <g transform="translate(25 537)">
+    <rect width="750" height="62" rx="12" fill="#103437" stroke="#396173" stroke-width="2"/>
+    <path d="M22 31H34L41 17L50 46L57 31H70" fill="none" stroke="#58e1d2" stroke-width="3" stroke-linejoin="round"/>
+    <text x="142" y="37" class="label">MONITORING</text>
+    <path d="M223 15V47M393 21V41M545 21V41" stroke="#497786" stroke-width="2"/>
+    <text x="308" y="38">Langfuse</text>
+    <text x="469" y="38">Grafana</text>
+    <text x="647" y="38">Azure Monitor</text>
   </g>
 </svg>

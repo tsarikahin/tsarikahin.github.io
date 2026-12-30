@@ -84,6 +84,11 @@ p {
   margin: 0;
 }
 
+section p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
 h1,
 h2,
 h3 {
@@ -471,9 +476,8 @@ section + section {
   scroll-margin-top: 10rem;
 }
 
-.project > p:first-of-type {
+.project > p {
   margin-block: 1rem;
-  color: var(--muted);
 }
 
 figure {
